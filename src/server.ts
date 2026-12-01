@@ -2,6 +2,7 @@ import express from "express";
 import type { Response } from "express";
 import cors from "cors";
 import { JsonDB, Config } from "node-json-db";
+import { Server } from "socket.io";
 
 type User = {
   id: number;
@@ -157,8 +158,20 @@ setInterval(async () => {
   broadcast("user-added", user);
 }, 5000);
 
-// on exporte server pour socket.io plus tard
 const PORT = Number(process.env.PORT) || 3000;
 export const server = app.listen(PORT, () =>
   console.log(`http://localhost:${PORT}`)
 );
+
+// ---- exo 4 : socket.io ----
+
+const io = new Server(server, {
+  cors: { origin: "*" },
+});
+
+io.on("connection", (socket) => {
+  console.log("Connecté :", socket.id);
+  socket.on("disconnect", () => {
+    console.log("Parti :", socket.id);
+  });
+});
