@@ -53,6 +53,28 @@ function notify(list: User[]) {
   waiting.clear();
 }
 
+// ---- exo 3 : SSE ----
+
+const clients = new Set<Response>();
+
+app.get("/users/stream", (_req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    Connection: "keep-alive",
+  });
+  res.flushHeaders();
+  clients.add(res);
+  res.on("close", () => clients.delete(res));
+});
+
+let eventId = 0;
+function broadcast(event: string, data: unknown) {
+  // la ligne vide a la fin = fin de l'event
+  const msg = `id: ${++eventId}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  for (const res of clients) res.write(msg);
+}
+
 // ---- exo 0 : CRUD users ----
 
 app.get("/users", async (_req, res) => {
@@ -81,6 +103,7 @@ app.post("/users", async (req, res) => {
   // [] = push a la fin
   await db.push("/users[]", user);
   notify([user]);
+  broadcast("user-added", user);
   res.status(201).json(user);
 });
 
@@ -110,6 +133,7 @@ app.delete("/users/:id", async (req, res) => {
     return;
   }
   await db.delete(`/users[${index}]`);
+  broadcast("user-deleted", { id });
   res.status(204).end();
 });
 
@@ -130,6 +154,7 @@ setInterval(async () => {
   const user = await fakeUser();
   await db.push("/users[]", user);
   notify([user]);
+  broadcast("user-added", user);
 }, 5000);
 
 // on exporte server pour socket.io plus tard
