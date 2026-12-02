@@ -172,8 +172,22 @@ const io = new Server(server, {
   cors: { origin: "*" },
 });
 
+//envoie la liste des connectés a tout le monde
+function sendUsers() {
+  io.emit("users", [...io.sockets.sockets.keys()]);
+}
+
 io.on("connection", (socket) => {
   console.log("Connecté :", socket.id);
+  sendUsers();
+
+  // ---- exo 6 : chat global ----
+  socket.on("chat:message", (text: string) => {
+    io.emit("chat:message", {
+      from: socket.id,
+      text,
+    });
+  });
 
   socket.on("sum", ({ a, b }: Numbers, ack: (reply: SumReply) => void) => {
     ack({ a, b, total: a + b });
@@ -181,5 +195,6 @@ io.on("connection", (socket) => {
 
   socket.on("disconnect", () => {
     console.log("Parti :", socket.id);
+    sendUsers();
   });
 });

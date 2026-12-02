@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WTR Server</title></head>
+<body>
+  <h1>Chat global</h1>
+  <p>Moi : <span id="me">déconnecté</span></p>
+  <h2>Connectés (<span id="count">0</span>)</h2>
+  <ul id="users"></ul>
+  <h2>Messages</h2>
+  <ul id="messages"></ul>
+  <form id="form">
+    <input id="input" autocomplete="off" aria-label="Message" required>
+    <button>Envoyer</button>
+  </form>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
