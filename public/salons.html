@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WTR Server</title></head>
+<body>
+  <h1>Salons de discussion</h1>
+  <p>Mon id : <span id="me"></span></p>
+
+  <p>
+    <button class="room" data-room="js">js</button>
+    <button class="room" data-room="php">php</button>
+    <button class="room" data-room="devops">devops</button>
+    <button id="leave">Quitter</button>
+  </p>
+  <p>Salon actuel : <strong id="current">aucun</strong></p>
+
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="Message" required>
+    <button>Envoyer</button>
+  </form>
+
+  <ul id="messages"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="salons.js"></script>
+</body>
+</html>

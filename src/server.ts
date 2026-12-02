@@ -197,6 +197,22 @@ io.on("connection", (socket) => {
     });
   });
 
+  // ---- exo 8 : salons ----
+  socket.on("room:join", (room: string) => {
+    socket.join(room);
+    // socket.to = tout le salon sauf moi
+    socket.to(room).emit("room:info", `${socket.id} a rejoint ${room}`);
+  });
+
+  socket.on("room:leave", (room: string) => {
+    socket.leave(room);
+  });
+
+  socket.on("room:message", ({ room, text }: { room: string; text: string }) => {
+    // io.to = tout le salon, moi compris
+    io.to(room).emit("room:message", { room, from: socket.id, text });
+  });
+
   socket.on("sum", ({ a, b }: Numbers, ack: (reply: SumReply) => void) => {
     ack({ a, b, total: a + b });
   });
