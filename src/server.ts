@@ -163,6 +163,9 @@ export const server = app.listen(PORT, () =>
   console.log(`http://localhost:${PORT}`)
 );
 
+type Numbers = { a: number; b: number };
+type SumReply = Numbers & { total: number };
+
 // ---- exo 4 : socket.io ----
 
 const io = new Server(server, {
@@ -171,6 +174,11 @@ const io = new Server(server, {
 
 io.on("connection", (socket) => {
   console.log("Connecté :", socket.id);
+
+  socket.on("sum", ({ a, b }: Numbers, ack: (reply: SumReply) => void) => {
+    ack({ a, b, total: a + b });
+  });
+
   socket.on("disconnect", () => {
     console.log("Parti :", socket.id);
   });

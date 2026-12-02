@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WTR Server</title></head>
+<body>
+  <h1>Calculatrice temps réel</h1>
+  <form id="form">
+    <input id="a" type="number" step="any" aria-label="Premier nombre" required>
+    +
+    <input id="b" type="number" step="any" aria-label="Deuxième nombre" required>
+    <button>Calculer</button>
+  </form>
+  <p id="result"></p>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="calculatrice.js"></script>
+</body>
+</html>
