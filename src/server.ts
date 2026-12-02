@@ -189,6 +189,14 @@ io.on("connection", (socket) => {
     });
   });
 
+  // ---- exo 7 : messages privés ----
+  socket.on("chat:private", ({ to, text }: { to: string; text: string }) => {
+    io.to(to).emit("chat:private", {
+      from: socket.id,
+      text,
+    });
+  });
+
   socket.on("sum", ({ a, b }: Numbers, ack: (reply: SumReply) => void) => {
     ack({ a, b, total: a + b });
   });

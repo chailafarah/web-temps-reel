@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WTR Server</title></head>
+<body>
+  <h1>Messages privés</h1>
+  <p>Mon id : <span id="me"></span></p>
+
+  <form id="form">
+    <select id="to"></select>
+    <input id="input" autocomplete="off" placeholder="Message privé" required>
+    <button>Envoyer</button>
+  </form>
+
+  <ul id="messages"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="prive.js"></script>
+</body>
+</html>
