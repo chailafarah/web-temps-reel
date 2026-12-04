@@ -222,3 +222,27 @@ io.on("connection", (socket) => {
     sendUsers();
   });
 });
+
+// ---- exo 9 : espace admin ----
+
+// valeur par defaut sinon undefined === undefined laisse passer sans token
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN ?? "esgi";
+
+const admin = io.of("/admin");
+
+admin.use((socket, next) => {
+  const token = socket.handshake.auth.token;
+  if (token !== ADMIN_TOKEN) {
+    return next(new Error("unauthorized"));
+  }
+  next();
+});
+
+admin.on("connection", (socket) => {
+  console.log("Admin connecté :", socket.id);
+
+  // io.emit = namespace "/", donc tous les clients normaux
+  socket.on("announce", (text: string) => {
+    io.emit("announce", text);
+  });
+});

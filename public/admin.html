@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WTR Server</title></head>
+<body>
+  <h1>Espace admin</h1>
+
+  <form id="login">
+    <input id="token" type="password" placeholder="Token admin">
+    <button>Se connecter</button>
+  </form>
+  <p>Statut : <span id="status">non connecté</span></p>
+
+  <form id="announce" hidden>
+    <input id="text" autocomplete="off" placeholder="Annonce" required>
+    <button>Envoyer à tout le monde</button>
+  </form>
+
+  <h2>Annonces reçues (namespace /)</h2>
+  <ul id="annonces"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
